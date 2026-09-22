@@ -1,7 +1,7 @@
 const projects = [
   {
     title: 'StyleMate',
-    image: '/project-images/stylemate.png',
+    image: '/project-images/wardrobe.png',
     description:
       'A React app for organizing your wardrobe and creating outfits with ease.',
     details:
