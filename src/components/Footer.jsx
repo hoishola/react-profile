@@ -1,34 +1,14 @@
-import { FaGithub } from 'react-icons/fa';
+import ExternalLink from './ExternalLink';
 
-const Footer = ({ theme, onToggleTheme }) => {
-  const year = new Date().getFullYear();
-
+export default function Footer() {
   return (
-    <footer>
-      <div className="footer-content">
-        <p className="label">© {year} Habeeb Ishola</p>
-        <div className="footer-links">
-          <a
-            className="social-icon-link"
-            href="https://github.com/hoishola"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
-          >
-            <FaGithub aria-hidden="true" />
-          </a>
-        </div>
-        <button
-          className="theme-toggle"
-          onClick={onToggleTheme}
-          aria-label="Toggle color theme"
-        >
-          {theme === 'dark' ? '☀' : '☾'}
-        </button>
+    <footer className="site-footer">
+      <p>© {new Date().getFullYear()} Habeeb Ishola</p>
+      <div className="footer-links">
+        <ExternalLink className="text-link" href="https://github.com/hoishola">GitHub</ExternalLink>
+        <ExternalLink className="text-link" href="https://www.linkedin.com/in/hoishola/">LinkedIn</ExternalLink>
+        <ExternalLink className="text-link" href="/Resumeishola.pdf">Résumé</ExternalLink>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

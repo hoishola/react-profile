@@ -1,36 +1,34 @@
-import { useState } from 'react';
-import projects from '../data/projects';
+import { selectedWork, styleMate } from '../data/projects';
+import ExternalLink from './ExternalLink';
 import ProjectCard from './ProjectCard';
-import ProjectDetail from './ProjectDetail';
 
-const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
-
+export default function Projects() {
   return (
-    <section id="projects">
-      {selectedProject ? (
-        <ProjectDetail
-          project={selectedProject}
-          onBack={() => setSelectedProject(null)}
-        />
-      ) : (
-        <>
-          <p className="label">Projects</p>
-          <h2>Things I've built</h2>
-
-          <div className="project-grid">
-            {projects.map((project) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                onSelect={setSelectedProject}
-              />
-            ))}
+    <>
+      <section id="work" aria-labelledby="work-heading">
+        <h2 className="section-title" id="work-heading">Selected Work</h2>
+        <div className="project-list">
+          {selectedWork.map((project) => <ProjectCard key={project.id} project={project} />)}
+        </div>
+      </section>
+      <section className="content-section" aria-labelledby="other-heading">
+        <h2 className="section-title" id="other-heading">Other Projects</h2>
+        <article className="project-row">
+          <h3>{styleMate.title}</h3>
+          <div className="project-row-copy">
+            <p>{styleMate.description}</p>
+            <p className="stack">{styleMate.stack.join(' / ')}</p>
           </div>
-        </>
-      )}
-    </section>
+          <div className="project-row-links">
+            <ExternalLink className="text-link" href={styleMate.live}>
+              Visit site<span className="visually-hidden"> for StyleMate</span>
+            </ExternalLink>
+            <ExternalLink className="text-link" href={styleMate.github}>
+              Source<span className="visually-hidden"> for StyleMate</span>
+            </ExternalLink>
+          </div>
+        </article>
+      </section>
+    </>
   );
-};
-
-export default Projects;
+}

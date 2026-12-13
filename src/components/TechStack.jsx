@@ -1,59 +1,59 @@
+import { FiCode, FiLayers, FiTool } from 'react-icons/fi';
+import { FaCss3Alt } from 'react-icons/fa';
 import {
-  FaReact,
-  FaJsSquare,
-  FaHtml5,
-  FaCss3Alt,
-} from "react-icons/fa";
+  SiElectron, SiGit, SiHtml5, SiJavascript, SiNetlify, SiPython,
+  SiReact, SiSupabase, SiTypescript, SiVite,
+} from 'react-icons/si';
 
-import { SiFigma } from "react-icons/si";
+const skillGroups = [
+  {
+    title: 'Languages', Icon: FiCode,
+    skills: [
+      { name: 'JavaScript', Logo: SiJavascript, color: '#f7df1e', treatment: 'javascript' },
+      { name: 'TypeScript', Logo: SiTypescript, color: '#3178c6', treatment: 'typescript' },
+      { name: 'Python', Logo: SiPython, color: '#3776ab' },
+      { name: 'HTML', Logo: SiHtml5, color: '#e34f26', treatment: 'html' },
+      { name: 'CSS', Logo: FaCss3Alt, color: '#1572b6', treatment: 'css' },
+    ],
+  },
+  {
+    title: 'Frameworks & Libraries', Icon: FiLayers,
+    skills: [
+      { name: 'React', Logo: SiReact, color: '#61dafb', treatment: 'dark-backing' },
+      { name: 'Electron', Logo: SiElectron, color: '#47848f', treatment: 'electron' },
+    ],
+  },
+  {
+    title: 'Tools & Platforms', Icon: FiTool,
+    skills: [
+      { name: 'Git', Logo: SiGit, color: '#f05032', treatment: 'git' },
+      { name: 'Vite', Logo: SiVite, color: '#646cff' },
+      { name: 'Supabase', Logo: SiSupabase, color: '#3ecf8e', treatment: 'dark-backing' },
+      { name: 'Netlify', Logo: SiNetlify, color: '#05bdba', treatment: 'dark-backing' },
+    ],
+  },
+];
 
-const TechStack = () => {
-  const technologies = [
-    {
-      name: "HTML5",
-      icon: <FaHtml5 />,
-      className: "html-icon",
-    },
-    {
-      name: "CSS3",
-      icon: <FaCss3Alt />,
-      className: "css-icon",
-    },
-    {
-      name: "JavaScript (ES6+)",
-      icon: <FaJsSquare />,
-      className: "javascript-icon",
-    },
-    {
-      name: "React", 
-      icon: <FaReact />,
-      className: "react-icon",
-    },
-  ];
-
+export default function TechStack() {
   return (
-    <section id="tech-stack" className="tech-stack">
-      <p className="label">TECH STACK</p>
-
-      <h2>What I work with</h2>
-
-      <p className="tech-intro"></p>
-
-      <div className="tech-grid">
-        {technologies.map((tech) => (
-          <div className="tech-card" key={tech.name}>
-            <div className={`tech-icon ${tech.className}`}>
-              {tech.icon}
-            </div>
-
-            <h3>{tech.name}</h3>
-
-            <p>{tech.description}</p>
+    <div className="technologies">
+      <h3>What I work with</h3>
+      <dl>
+        {skillGroups.map(({ title, skills, Icon }) => (
+          <div className="skill-group" key={title}>
+            <dt><Icon aria-hidden="true" />{title}</dt>
+            <dd>
+              <ul className="skill-list" role="list">
+                {skills.map(({ name, Logo, color, treatment }) => (
+                  <li key={name} style={{ '--logo-color': color }}>
+                    <Logo aria-hidden="true" data-logo-treatment={treatment} />{name}
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </div>
         ))}
-      </div>
-    </section>
+      </dl>
+    </div>
   );
-};
-
-export default TechStack;
+}

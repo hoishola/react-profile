@@ -1,22 +1,48 @@
-# Personal Portfolio (React)
+# Habeeb Ishola — Personal Portfolio
 
-My personal developer portfolio, built with React. Replaces my earlier plain HTML/CSS/JS site.
+My personal developer portfolio showcasing selected projects,
+technical skills and interests in software development,
+productivity and automation.
 
-## Live Site
-hoishola.com
+**Live site:** [hoishola.com](https://hoishola.com)
 
 ## Features
-- Dark themed, terminal inspired design with monospace accents
-- About section covering my background and current focus
-- Tech stack overview
-- Project cards for StyleMate and my original Personal Website V1, each with details and links
-- Downloadable resume
-- Contact section with email and LinkedIn
 
-## Built with
+- Minimal, responsive design
+- Light and dark themes with persistent preferences
+- Featured projects with dedicated project pages
+- Interactive technology icons
+- Downloadable résumé
+- Contact and social links
+
+## Selected Projects
+
+### InkChron
+
+A timestamped note-taking application for web and desktop,
+featuring writing history, organised notebooks and rich-text editing.
+
+### Just5
+
+A personal trading journal with trade management, performance
+analytics and reporting tools.
+
+### StyleMate
+
+A wardrobe management application for organising clothing
+and creating outfits.
+
+## Tech Stack
+
 - React
+- JavaScript
+- CSS
 - Vite
-- Deployed on Netlify
+- Netlify
 
-## About this project
-This portfolio replaced hoishola.com's original plain HTML/CSS/JS build. The old version is kept as a project entry on this site rather than staying live, as a record of where I started.
+## About the Project
+
+This portfolio started as a simple website built with HTML,
+CSS and JavaScript. It has since evolved into a React-based
+portfolio focused on simplicity, accessibility and showcasing
+the software I build.

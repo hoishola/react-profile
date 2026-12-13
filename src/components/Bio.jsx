@@ -1,24 +1,17 @@
-const timeline = [
-  { year: '2026', text: 'Learning TypeScript, building React projects' },
-];
+import TechStack from './TechStack';
 
-const Bio = () => (
-  <section id="bio">
-    <p className="label">About</p>
-    <h2>From ops to interfaces</h2>
-    <p>
-      I'm an aspiring frontend developer who enjoys building things for the web. I like taking an idea, turning it into a working interface, and improving it along the way. Right now, I'm expanding my skills with TypeScript while creating projects that are both useful and enjoyable to use.
-    </p>
-
-    <ul className="timeline">
-      {timeline.map((item) => (
-        <li key={item.year}>
-          <span className="label">{item.year}</span>
-          <span>{item.text}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-);
-
-export default Bio;
+export default function Bio() {
+  return (
+    <section className="content-section about-layout" id="about" aria-labelledby="about-heading">
+      <div className="bio">
+        <h2 id="about-heading">About me.</h2>
+        <div className="bio-copy">
+          <p>I'm Habeeb, a software developer with an interest in design, productivity and automation. I enjoy turning ideas into practical applications and figuring out how things work along the way.</p>
+          <p>I started with building websites and gradually moved into developing web and desktop applications that solve everyday problems.</p>
+          <p>Outside of coding, I enjoy exploring new technologies, experimenting with automation and discovering better ways to organise my everyday life.</p>
+        </div>
+      </div>
+      <TechStack />
+    </section>
+  );
+}

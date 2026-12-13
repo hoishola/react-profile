@@ -1,0 +1,14 @@
+.DS_Store
+/node_modules
+/dist/
+/coverage/
+/playwright-report/
+/test-results/
+/.netlify/
+*.log
+*.local
+.env
+.env.*
+!.env.example
+/.aws/
+/originals/
